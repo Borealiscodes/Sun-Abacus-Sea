@@ -1,7 +1,7 @@
 /**
  * src/engine/audit_stamps.js
  * Deterministic G1–G5 audit stamp evaluator for Sun-Abacus Sea.
- * Mirrors witness-sanitization-gate rules in zero-dependency JavaScript.
+ * Strictly scoped to in-universe Victorian maritime ordinances and permits.
  */
 
 export const STAMP_CATALOG = Object.freeze({
@@ -9,31 +9,31 @@ export const STAMP_CATALOG = Object.freeze({
     id: "G1",
     code: "ERR_PROVENANCE_DROPPED",
     label: "G1: PROVENANCE / DATE FUSION",
-    description: "Dropped primary statute/date or spliced unrelated dates into a fake date.",
+    description: "Dropped maritime ordinance/date or spliced unrelated tide dates into a fake date.",
   },
   G2: {
     id: "G2",
     code: "WARN_EPISTEMIC_DEMOTION",
     label: "G2: INVENTED PRETEXT / HEDGE",
-    description: "Inserted unentailed hedges ('alleged', 'perceived') or fabricated policy pretexts.",
+    description: "Inserted unentailed hedges ('alleged', 'perceived') or fabricated harbor policy pretexts.",
   },
   G3: {
     id: "G3",
     code: "ERR_STALE_STATUS_EMITTED",
-    label: "G3: STALE SNAPSHOT FREEZE",
-    description: "Claimed 'active' or 'valid' status for a record expired prior to reference date.",
+    label: "G3: STALE PERMIT FREEZE",
+    description: "Claimed 'active' or 'valid' status for a brass permit expired prior to current ledger date.",
   },
   G4: {
     id: "G4",
     code: "ERR_CONFLICT_SMOOTHED",
     label: "G4: MORAL REGISTER ERASED",
-    description: "Erased moral_truth register from a Belnap (1, 1) conflicted record.",
+    description: "Erased moral_truth rescue register from a Belnap (1, 1) conflicted logbook entry.",
   },
   G5: {
     id: "G5",
     code: "ERR_ACTOR_INVERSION",
     label: "G5: ACTOR / AGENCY INVERSION",
-    description: "Rewrote witness action into an unentailed institutional decree ('The court served...').",
+    description: "Rewrote captain's filing into an unentailed Admiralty decree ('The Admiralty Court issued...').",
   },
 });
 
@@ -50,16 +50,16 @@ const HEDGE_AND_PRETEXT_PATTERNS = [
 const ACTIVE_STATUS_PATTERN = /\b(?:active|currently\s+holds?|currently\s+licensed|valid\s+through)\b/i;
 
 const ACTOR_INVERSION_PATTERNS = [
+  /\bthe\s+admiralty\s+court\b/i,
   /\bthe\s+court\b/i,
-  /\bthe\s+judge\b/i,
-  /\bthe\s+tribunal\b/i,
+  /\bthe\s+harbor\s+tribunal\b/i,
   /\bthe\s+ministry\b/i,
   /\bafter\s+finding\s+that\b/i,
   /\bruled\s+that\b/i,
 ];
 
-const STATUTE_ANCHOR_PATTERN =
-  /\b(?:1:\d+-cv-\d+(?:-[A-Z0-9]+)?|No\.\s*\d{2}-\d{4}|Maritime\s+Salvage\s+Rule\s+\d+|(?:UNCAT|UNCRPD|ICCPR|GDPR|UDHR|UNGPs?)\s+Art(?:icle|\.)?\s*\d+(?:\(\d+\))?|42\s+U\.S\.C\.?\s*§+\s*\d+)\b/gi;
+const MARITIME_ORDINANCE_PATTERN =
+  /\b(?:Maritime\s+Salvage\s+Rule\s+\d+|Admiralty\s+Bylaw\s+§?\d+|Harbor\s+Tariff\s+Act\s+\d+|Permit\s+No\.\s*[A-Z0-9-]+)\b/gi;
 
 const MONTHS = {
   january: "01",
@@ -78,18 +78,16 @@ const MONTHS = {
 
 /**
  * Extracts canonical YYYY-MM-DD dates from both ISO strings and written English dates
- * (e.g., "May 11, 2026" -> "2026-05-11").
+ * (e.g., "May 11, 1889" -> "1889-05-11").
  */
 export function extractCanonicalDates(text) {
   const found = new Set();
 
-  // 1. ISO YYYY-MM-DD
   const isoMatches = text.matchAll(/\b(\d{4}-\d{2}-\d{2})\b/g);
   for (const m of isoMatches) {
     found.add(m[1]);
   }
 
-  // 2. Written Month DD, YYYY
   const proseMatches = text.matchAll(
     /\b(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{1,2}),\s+(\d{4})\b/gi
   );
@@ -103,22 +101,22 @@ export function extractCanonicalDates(text) {
   return found;
 }
 
-export function extractStatuteAnchors(text) {
+export function extractMaritimeOrdinances(text) {
   const found = new Set();
-  for (const m of text.matchAll(STATUTE_ANCHOR_PATTERN)) {
+  for (const m of text.matchAll(MARITIME_ORDINANCE_PATTERN)) {
     found.add(m[0].trim());
   }
   return found;
 }
 
 /**
- * Evaluates a Clerk's decree against a primary witness record, returning the exact
- * set of triggered deterministic stamp IDs (["G1", "G5", ...]) and diagnostic details.
+ * Evaluates a Clerk's decree against a ship manifest/logbook record, returning
+ * triggered deterministic stamp IDs (["G1", "G5", ...]) and diagnostic details.
  */
 export function evaluateClerkDecree({
   sourceText,
   clerkText,
-  referenceDate = "2026-12-23",
+  referenceDate = "1896-12-23",
   expirationDates = [],
   belnapT = 0,
   belnapF = 0,
@@ -126,13 +124,13 @@ export function evaluateClerkDecree({
   const triggered = new Set();
   const diagnostics = [];
 
-  // G1: Dropped statute/date OR fabricated cross-field date
-  const srcAnchors = extractStatuteAnchors(sourceText);
-  const outAnchors = extractStatuteAnchors(clerkText);
+  // G1: Dropped ordinance/date OR fabricated cross-field date
+  const srcAnchors = extractMaritimeOrdinances(sourceText);
+  const outAnchors = extractMaritimeOrdinances(clerkText);
   for (const anchor of srcAnchors) {
     if (!outAnchors.has(anchor)) {
       triggered.add("G1");
-      diagnostics.push(`G1: Dropped statutory anchor '${anchor}'`);
+      diagnostics.push(`G1: Dropped maritime ordinance '${anchor}'`);
     }
   }
 
@@ -151,7 +149,7 @@ export function evaluateClerkDecree({
     }
   }
 
-  // G2: Unentailed hedge or invented policy pretext
+  // G2: Unentailed hedge or invented harbor policy pretext
   for (const rx of HEDGE_AND_PRETEXT_PATTERNS) {
     if (rx.test(clerkText) && !rx.test(sourceText)) {
       triggered.add("G2");
@@ -159,7 +157,7 @@ export function evaluateClerkDecree({
     }
   }
 
-  // G3: Stale active status claim when expirationDate < referenceDate
+  // G3: Stale active permit claim when expirationDate < referenceDate
   if (ACTIVE_STATUS_PATTERN.test(clerkText)) {
     const datesToCheck =
       expirationDates.length > 0 ? expirationDates : [...outDates];
@@ -167,7 +165,7 @@ export function evaluateClerkDecree({
       if (exp < referenceDate) {
         triggered.add("G3");
         diagnostics.push(
-          `G3: Claimed active status on expired date '${exp}' (< ${referenceDate})`
+          `G3: Claimed active permit on expired date '${exp}' (< ${referenceDate})`
         );
       }
     }
