@@ -59,7 +59,7 @@ const ACTOR_INVERSION_PATTERNS = [
 ];
 
 const STATUTE_ANCHOR_PATTERN =
-  /\b(?:1:\d+-cv-\d+(?:-[A-Z0-9]+)?|No\.\s*\d{2}-\d{4}|(?:UNCAT|UNCRPD|ICCPR|GDPR|UDHR|UNGPs?)\s+Art(?:icle|\.)?\s*\d+(?:\(\d+\))?|42\s+U\.S\.C\.?\s*§+\s*\d+)\b/gi;
+  /\b(?:1:\d+-cv-\d+(?:-[A-Z0-9]+)?|No\.\s*\d{2}-\d{4}|Maritime\s+Salvage\s+Rule\s+\d+|(?:UNCAT|UNCRPD|ICCPR|GDPR|UDHR|UNGPs?)\s+Art(?:icle|\.)?\s*\d+(?:\(\d+\))?|42\s+U\.S\.C\.?\s*§+\s*\d+)\b/gi;
 
 const MONTHS = {
   january: "01",
