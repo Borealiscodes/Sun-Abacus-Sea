@@ -125,8 +125,8 @@ test("5. HighClerkBridge blocks external URLs and replays Victorian fixtures off
   const raw = fs.readFileSync(FIXTURES_PATH, "utf-8");
   const fixtures = parseJsonlFixtures(raw);
 
-  const bridge = new HighClerkBridge({
-    endpoint: "http://127.0.0",
+    const bridge = new HighClerkBridge({
+    endpoint: "http://localhost:8080/completion",
     fetchImpl: async () => {
       throw new Error("connect ECONNREFUSED 127.0.0.1:8080");
     },
