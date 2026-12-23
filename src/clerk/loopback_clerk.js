@@ -31,7 +31,7 @@ export function parseJsonlFixtures(jsonlText) {
 
 export class HighClerkBridge {
   constructor({
-    endpoint = "http://127.0.0",
+    endpoint = "http://localhost:8080/completion",
     fetchImpl = globalThis.fetch,
     fixtures = [],
     timeoutMs = 6000,
