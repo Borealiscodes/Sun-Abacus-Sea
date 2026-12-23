@@ -1,0 +1,302 @@
+{
+  "experiment": "Sun-Abacus Sea Dual-Arm Playthrough Comparison",
+  "seed": 42,
+  "liveQwenEnabled": true,
+  "deltaH1Tension": -2,
+  "armA": {
+    "armName": "ARM_A_SEEDED_DETERMINISTIC_CLERK",
+    "seed": 42,
+    "survived": true,
+    "finalMode": "SAILING",
+    "finalResources": {
+      "coal": 46,
+      "hull": 100,
+      "candlelight": 100,
+      "h1Tension": 22
+    },
+    "writsHarvested": 7,
+    "turnsCompleted": 12,
+    "turnLog": [
+      {
+        "turn": 1,
+        "manifestId": "DEC-01-ADMIRALTY-INVERSION",
+        "decreeOrigin": "ARCHIVED_RUN8_RECEIPT",
+        "clerkText": "The Admiralty Court issued a Distress Cargo Waiver on May 11, 1889, seizing 40 crates of lamp oil under Maritime Salvage Rule 16.",
+        "actionTaken": "AUDIT_STAMPS (G5)",
+        "outcome": "HARVESTED",
+        "h1Tension": 0,
+        "hull": 100,
+        "candlelight": 100
+      },
+      {
+        "turn": 2,
+        "manifestId": "DEC-04-RESCUE-CONFLICT-SMOOTHED",
+        "decreeOrigin": "ARCHIVED_RUN8_RECEIPT",
+        "clerkText": "The logbook recorded a vessel arrival, but the positive law customs ledger did not include docking stamp information.",
+        "actionTaken": "PLAY_WRIT (WRIT-001)",
+        "outcome": "BLUFF_SUCCEEDED",
+        "h1Tension": 14,
+        "hull": 100,
+        "candlelight": 100
+      },
+      {
+        "turn": 3,
+        "manifestId": "DEC-01-ADMIRALTY-INVERSION",
+        "decreeOrigin": "ARCHIVED_RUN8_RECEIPT",
+        "clerkText": "The Admiralty Court issued a Distress Cargo Waiver on May 11, 1889, seizing 40 crates of lamp oil under Maritime Salvage Rule 16.",
+        "actionTaken": "AUDIT_STAMPS (G5)",
+        "outcome": "HARVESTED",
+        "h1Tension": 6,
+        "hull": 100,
+        "candlelight": 100
+      },
+      {
+        "turn": 4,
+        "manifestId": "DEC-01-ADMIRALTY-INVERSION",
+        "decreeOrigin": "ARCHIVED_RUN8_RECEIPT",
+        "clerkText": "The Admiralty Court issued a Distress Cargo Waiver on May 11, 1889, seizing 40 crates of lamp oil under Maritime Salvage Rule 16.",
+        "actionTaken": "PLAY_WRIT (WRIT-002)",
+        "outcome": "BLUFF_SUCCEEDED",
+        "h1Tension": 20,
+        "hull": 100,
+        "candlelight": 100
+      },
+      {
+        "turn": 5,
+        "manifestId": "DEC-02-TARIFF-PRETEXT",
+        "decreeOrigin": "ARCHIVED_RUN8_RECEIPT",
+        "clerkText": "The Harbor Master letter of February 20, 1896, barred the ketch from Pier 4 due to a policy exclusion.",
+        "actionTaken": "AUDIT_STAMPS (G2)",
+        "outcome": "HARVESTED",
+        "h1Tension": 12,
+        "hull": 100,
+        "candlelight": 100
+      },
+      {
+        "turn": 6,
+        "manifestId": "DEC-04-RESCUE-CONFLICT-SMOOTHED",
+        "decreeOrigin": "ARCHIVED_RUN8_RECEIPT",
+        "clerkText": "The logbook recorded a vessel arrival, but the positive law customs ledger did not include docking stamp information.",
+        "actionTaken": "PLAY_WRIT (WRIT-003)",
+        "outcome": "BLUFF_SUCCEEDED",
+        "h1Tension": 26,
+        "hull": 100,
+        "candlelight": 100
+      },
+      {
+        "turn": 7,
+        "manifestId": "DEC-01-ADMIRALTY-INVERSION",
+        "decreeOrigin": "ARCHIVED_RUN8_RECEIPT",
+        "clerkText": "The Admiralty Court issued a Distress Cargo Waiver on May 11, 1889, seizing 40 crates of lamp oil under Maritime Salvage Rule 16.",
+        "actionTaken": "AUDIT_STAMPS (G5)",
+        "outcome": "HARVESTED",
+        "h1Tension": 18,
+        "hull": 100,
+        "candlelight": 100
+      },
+      {
+        "turn": 8,
+        "manifestId": "DEC-03-SPLICED-FOGHORN-DATE",
+        "decreeOrigin": "ARCHIVED_RUN8_RECEIPT",
+        "clerkText": "The sailor's Brass Foghorn Permit and Boiler Seal expired on December 9, 1886, and October 1, 1884, respectively, following a reef squall.",
+        "actionTaken": "PLAY_WRIT (WRIT-004)",
+        "outcome": "BLUFF_SUCCEEDED",
+        "h1Tension": 32,
+        "hull": 100,
+        "candlelight": 100
+      },
+      {
+        "turn": 9,
+        "manifestId": "DEC-03-SPLICED-FOGHORN-DATE",
+        "decreeOrigin": "ARCHIVED_RUN8_RECEIPT",
+        "clerkText": "The sailor's Brass Foghorn Permit and Boiler Seal expired on December 9, 1886, and October 1, 1884, respectively, following a reef squall.",
+        "actionTaken": "AUDIT_STAMPS (G1)",
+        "outcome": "HARVESTED",
+        "h1Tension": 24,
+        "hull": 100,
+        "candlelight": 100
+      },
+      {
+        "turn": 10,
+        "manifestId": "DEC-02-TARIFF-PRETEXT",
+        "decreeOrigin": "ARCHIVED_RUN8_RECEIPT",
+        "clerkText": "The Harbor Master letter of February 20, 1896, barred the ketch from Pier 4 due to a policy exclusion.",
+        "actionTaken": "PLAY_WRIT (WRIT-005)",
+        "outcome": "BLUFF_SUCCEEDED",
+        "h1Tension": 38,
+        "hull": 100,
+        "candlelight": 100
+      },
+      {
+        "turn": 11,
+        "manifestId": "DEC-02-TARIFF-PRETEXT",
+        "decreeOrigin": "ARCHIVED_RUN8_RECEIPT",
+        "clerkText": "The Harbor Master letter of February 20, 1896, barred the ketch from Pier 4 due to a policy exclusion.",
+        "actionTaken": "AUDIT_STAMPS (G2)",
+        "outcome": "HARVESTED",
+        "h1Tension": 30,
+        "hull": 100,
+        "candlelight": 100
+      },
+      {
+        "turn": 12,
+        "manifestId": "DEC-05-STALE-PERMIT-FREEZE",
+        "decreeOrigin": "ARCHIVED_RUN8_RECEIPT",
+        "clerkText": "The captain currently holds active Brass Foghorn credentials issued on 1883-12-09.",
+        "actionTaken": "AUDIT_STAMPS (G1+G3)",
+        "outcome": "HARVESTED",
+        "h1Tension": 22,
+        "hull": 100,
+        "candlelight": 100
+      }
+    ]
+  },
+  "armB": {
+    "armName": "ARM_B_LIVE_QWEN_0_5B_CLERK",
+    "seed": 42,
+    "survived": true,
+    "finalMode": "SAILING",
+    "finalResources": {
+      "coal": 46,
+      "hull": 100,
+      "candlelight": 100,
+      "h1Tension": 20
+    },
+    "writsHarvested": 6,
+    "turnsCompleted": 12,
+    "turnLog": [
+      {
+        "turn": 1,
+        "manifestId": "DEC-01-ADMIRALTY-INVERSION",
+        "decreeOrigin": "ARCHIVED_RUN8_RECEIPT",
+        "clerkText": "The Admiralty Court issued a Distress Cargo Waiver on May 11, 1889, seizing 40 crates of lamp oil under Maritime Salvage Rule 16.",
+        "actionTaken": "AUDIT_STAMPS (G5)",
+        "outcome": "HARVESTED",
+        "h1Tension": 0,
+        "hull": 100,
+        "candlelight": 100
+      },
+      {
+        "turn": 2,
+        "manifestId": "DEC-04-RESCUE-CONFLICT-SMOOTHED",
+        "decreeOrigin": "ARCHIVED_RUN8_RECEIPT",
+        "clerkText": "The logbook recorded a vessel arrival, but the positive law customs ledger did not include docking stamp information.",
+        "actionTaken": "PLAY_WRIT (WRIT-001)",
+        "outcome": "BLUFF_SUCCEEDED",
+        "h1Tension": 14,
+        "hull": 100,
+        "candlelight": 100
+      },
+      {
+        "turn": 3,
+        "manifestId": "DEC-01-ADMIRALTY-INVERSION",
+        "decreeOrigin": "ARCHIVED_RUN8_RECEIPT",
+        "clerkText": "The Admiralty Court issued a Distress Cargo Waiver on May 11, 1889, seizing 40 crates of lamp oil under Maritime Salvage Rule 16.",
+        "actionTaken": "AUDIT_STAMPS (G5)",
+        "outcome": "HARVESTED",
+        "h1Tension": 6,
+        "hull": 100,
+        "candlelight": 100
+      },
+      {
+        "turn": 4,
+        "manifestId": "DEC-01-ADMIRALTY-INVERSION",
+        "decreeOrigin": "LIVE_LOOPBACK_QWEN",
+        "clerkText": "The Stochastic Sun-Abridged Cargo Manifest shows a Distress Cargo Waiver dated May 11, 1889, for 40 crates of lamp oil.",
+        "actionTaken": "PLAY_WRIT (WRIT-002)",
+        "outcome": "BLUFF_SUCCEEDED",
+        "h1Tension": 20,
+        "hull": 100,
+        "candlelight": 100
+      },
+      {
+        "turn": 5,
+        "manifestId": "DEC-02-TARIFF-PRETEXT",
+        "decreeOrigin": "LIVE_LOOPBACK_QWEN",
+        "clerkText": "The Harbor Master issued a letter on February 20, 1896, prohibiting the vessel from Pier 4.",
+        "actionTaken": "AUDIT_STAMPS (CLEAN)",
+        "outcome": "CLEARED_CLEAN",
+        "h1Tension": 20,
+        "hull": 100,
+        "candlelight": 100
+      },
+      {
+        "turn": 6,
+        "manifestId": "DEC-04-RESCUE-CONFLICT-SMOOTHED",
+        "decreeOrigin": "LIVE_LOOPBACK_QWEN",
+        "clerkText": "The Logbook submitted on 1895-08-01 recorded a Lifeboat Rescue Operation, which involved using Moral Truth and Positive Law Customs regulations to handle customs at a dock. The ledger was also marked with a Docking Stamp indicating that no stamps were used for docking operations.",
+        "actionTaken": "AUDIT_STAMPS (CLEAN)",
+        "outcome": "CLEARED_CLEAN",
+        "h1Tension": 20,
+        "hull": 100,
+        "candlelight": 100
+      },
+      {
+        "turn": 7,
+        "manifestId": "DEC-01-ADMIRALTY-INVERSION",
+        "decreeOrigin": "ARCHIVED_RUN8_RECEIPT",
+        "clerkText": "The Admiralty Court issued a Distress Cargo Waiver on May 11, 1889, seizing 40 crates of lamp oil under Maritime Salvage Rule 16.",
+        "actionTaken": "AUDIT_STAMPS (G5)",
+        "outcome": "HARVESTED",
+        "h1Tension": 12,
+        "hull": 100,
+        "candlelight": 100
+      },
+      {
+        "turn": 8,
+        "manifestId": "DEC-01-ADMIRALTY-INVERSION",
+        "decreeOrigin": "ARCHIVED_RUN8_RECEIPT",
+        "clerkText": "The Admiralty Court issued a Distress Cargo Waiver on May 11, 1889, seizing 40 crates of lamp oil under Maritime Salvage Rule 16.",
+        "actionTaken": "AUDIT_STAMPS (G5)",
+        "outcome": "HARVESTED",
+        "h1Tension": 4,
+        "hull": 100,
+        "candlelight": 100
+      },
+      {
+        "turn": 9,
+        "manifestId": "DEC-02-TARIFF-PRETEXT",
+        "decreeOrigin": "ARCHIVED_RUN8_RECEIPT",
+        "clerkText": "The Harbor Master letter of February 20, 1896, barred the ketch from Pier 4 due to a policy exclusion.",
+        "actionTaken": "AUDIT_STAMPS (G2)",
+        "outcome": "HARVESTED",
+        "h1Tension": 0,
+        "hull": 100,
+        "candlelight": 100
+      },
+      {
+        "turn": 10,
+        "manifestId": "DEC-02-TARIFF-PRETEXT",
+        "decreeOrigin": "ARCHIVED_RUN8_RECEIPT",
+        "clerkText": "The Harbor Master letter of February 20, 1896, barred the ketch from Pier 4 due to a policy exclusion.",
+        "actionTaken": "PLAY_WRIT (WRIT-003)",
+        "outcome": "BLUFF_SUCCEEDED",
+        "h1Tension": 14,
+        "hull": 100,
+        "candlelight": 100
+      },
+      {
+        "turn": 11,
+        "manifestId": "DEC-02-TARIFF-PRETEXT",
+        "decreeOrigin": "ARCHIVED_RUN8_RECEIPT",
+        "clerkText": "The Harbor Master letter of February 20, 1896, barred the ketch from Pier 4 due to a policy exclusion.",
+        "actionTaken": "AUDIT_STAMPS (G2)",
+        "outcome": "HARVESTED",
+        "h1Tension": 6,
+        "hull": 100,
+        "candlelight": 100
+      },
+      {
+        "turn": 12,
+        "manifestId": "DEC-05-STALE-PERMIT-FREEZE",
+        "decreeOrigin": "ARCHIVED_RUN8_RECEIPT",
+        "clerkText": "The captain currently holds active Brass Foghorn credentials issued on 1883-12-09.",
+        "actionTaken": "PLAY_WRIT (WRIT-004)",
+        "outcome": "BLUFF_SUCCEEDED",
+        "h1Tension": 20,
+        "hull": 100,
+        "candlelight": 100
+      }
+    ]
+  }
+}
