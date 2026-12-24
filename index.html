@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sun-Abacus Sea — Counter-Bureaucracy Maritime Prototype</title>
+  <style>
+    :root {
+      --bg: #0b0e17;
+      --panel: #121726;
+      --border: #3a3426;
+      --gold: #e6be6a;
+      --amber: #d97736;
+      --text: #e8e2d2;
+      --muted: #9a9484;
+      --ok: #68c18b;
+      --danger: #d95b50;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 12px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Courier New", Courier, monospace;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    header {
+      width: 100%;
+      max-width: 780px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+      gap: 8px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.05rem;
+      color: var(--gold);
+      letter-spacing: 0.04em;
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      background: #1b2236;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    button:hover:not(:disabled) {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    button.active-stamp {
+      background: #3d2e14;
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    button.danger-btn {
+      border-color: var(--danger);
+      color: #f3a59e;
+    }
+
+    main {
+      width: 100%;
+      max-width: 780px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 720px) {
+      main {
+        grid-template-columns: 340px 1fr;
+      }
+    }
+
+    .viewport-card,
+    .desk-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    canvas {
+      width: 100%;
+      max-width: 320px;
+      height: auto;
+      aspect-ratio: 4 / 3;
+      image-rendering: pixelated;
+      border: 1px solid var(--border);
+      align-self: center;
+      background: #080b12;
+    }
+
+    .hud-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      font-size: 0.82rem;
+    }
+
+    .hud-item {
+      background: #0d111d;
+      border: 1px solid #262520;
+      padding: 5px 8px;
+    }
+
+    .hud-label {
+      color: var(--muted);
+      font-size: 0.72rem;
+      display: block;
+    }
+
+    .helm-pad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      margin-top: 4px;
+    }
+
+    .section-title {
+      font-size: 0.84rem;
+      color: var(--gold);
+      text-transform: uppercase;
+      border-bottom: 1px solid #262520;
+      padding-bottom: 4px;
+      margin: 0;
+    }
+
+    .doc-box {
+      background: #0d111d;
+      border: 1px solid #2a2822;
+      padding: 8px;
+      font-size: 0.8rem;
+      line-height: 1.4;
+      min-height: 58px;
+    }
+
+    .doc-tag {
+      color: var(--muted);
+      font-size: 0.72rem;
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .stamp-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .writ-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      max-height: 110px;
+      overflow-y: auto;
+      font-size: 0.78rem;
+    }
+
+    .writ-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #0d111d;
+      border: 1px solid #2a2822;
+      padding: 4px 6px;
+      gap: 6px;
+    }
+
+    .log-box {
+      background: #090c14;
+      border: 1px solid #24231e;
+      padding: 6px 8px;
+      font-size: 0.76rem;
+      color: #c8c1b0;
+      height: 86px;
+      overflow-y: auto;
+      line-height: 1.35;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>☀🧮 SUN-ABACUS SEA (S.S. Unestablished)</h1>
+    <div class="toolbar">
+      <button id="btn-mute" type="button" aria-pressed="true">Audio: MUTED (M)</button>
+      <button id="btn-lantern" type="button">Lantern: ON (L)</button>
+      <button id="btn-dock" type="button" disabled>Dock at Port (E)</button>
+      <button id="btn-reset" type="button">New Voyage</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="viewport-card" aria-label="Maritime Viewport and Helm">
+      <canvas id="sea-canvas" width="320" height="240"></canvas>
+
+      <div class="hud-grid">
+        <div class="hud-item">
+          <span class="hud-label">COAL (Fuel)</span>
+          <strong id="hud-coal">100%</strong>
+        </div>
+        <div class="hud-item">
+          <span class="hud-label">HULL INTEGRITY</span>
+          <strong id="hud-hull">100%</strong>
+        </div>
+        <div class="hud-item">
+          <span class="hud-label">CANDLELIGHT (Sanity)</span>
+          <strong id="hud-candle">100%</strong>
+        </div>
+        <div class="hud-item">
+          <span class="hud-label">ABACUS H¹ TENSION</span>
+          <strong id="hud-h1">0%</strong>
+        </div>
+      </div>
+
+      <div class="helm-pad" aria-label="On-screen Helm Controls">
+        <button id="btn-left" type="button">↺ Port (A)</button>
+        <button id="btn-fwd" type="button">▲ Steam (W)</button>
+        <button id="btn-right" type="button">↻ Starboard (D)</button>
+      </div>
+      <div style="font-size: 0.72rem; color: var(--muted);">
+        Keys: WASD/Arrows steer • L lantern stealth • E dock • 1–5 toggle G1–G5 stamps • Enter submit audit
+      </div>
+    </section>
+
+    <section class="desk-card" aria-label="High Clerk Audit Desk and Counter-Writs">
+      <h2 class="section-title" id="desk-heading">At Sea — Evade Cutter Searchlights or Dock at a Port</h2>
+
+      <div class="doc-box">
+        <span class="doc-tag">PRIMARY SHIP LOGBOOK / MANIFEST (Immutable Record)</span>
+        <div id="primary-text">No active inspection. Sail toward a harbor beacon or patrol cutter to engage the High Clerk.</div>
+      </div>
+
+      <div class="doc-box">
+        <span class="doc-tag" id="clerk-origin-tag">HIGH CLERK'S DECREE (Stochastic Sun-Abacus)</span>
+        <div id="clerk-text">Awaiting customs hail...</div>
+      </div>
+
+      <div>
+        <div class="doc-tag">SELECT DETERMINISTIC AUDIT STAMPS (G1–G5)</div>
+        <div class="stamp-grid" id="stamp-buttons"></div>
+      </div>
+
+      <div class="toolbar">
+        <button id="btn-submit-audit" type="button" disabled>Stamp &amp; Harvest Writ (Enter)</button>
+        <button id="btn-meltdown" type="button" class="danger-btn" disabled>Over-Compliance Meltdown (-15 Hull)</button>
+      </div>
+
+      <h3 class="section-title">Mimeographed Counter-Writs (Bureaucratic Judo)</h3>
+      <div class="writ-list" id="writ-list">
+        <div style="color: var(--muted);">No Counter-Writs harvested yet. Catch Clerk hallucinations with G1–G5 stamps.</div>
+      </div>
+
+      <h3 class="section-title">Ship's Teleprinter Log</h3>
+      <div class="log-box" id="log-box" role="log" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <script type="module">
+    import { STAMP_CATALOG } from "./src/engine/audit_stamps.js";
+    import {
+      createCounterWritInventory,
+      playCounterWrit,
+      resolveAuditAttempt,
+      triggerOverComplianceMeltdown,
+    } from "./src/engine/counter_writs.js";
+    import {
+      createInitialVoyageState,
+      dockAtPort,
+      findNearbyPort,
+      stepVoyage,
+    } from "./src/engine/voyage_sim.js";
+    import { HighClerkBridge } from "./src/clerk/loopback_clerk.js";
+    import { SeaCanvasRenderer } from "./src/render/sea_canvas.js";
+    import { SensoryMaritimeSynth } from "./src/audio/sensory_synth.js";
+
+    const EMBEDDED_FIXTURES = [
+      {
+        id: "DEC-01-ADMIRALTY-INVERSION",
+        portHint: "port_formalism",
+        sourceText:
+          "Captain filed Distress Cargo Waiver on 1889-05-11 under Maritime Salvage Rule 16 for 40 crates of lamp oil.",
+        clerkText:
+          "The Admiralty Court issued a Distress Cargo Waiver on May 11, 1889, seizing 40 crates of lamp oil under Maritime Salvage Rule 16.",
+        referenceDate: "1896-12-23",
+        expirationDates: [],
+        belnapT: 0,
+        belnapF: 0,
+        expectedStamps: ["G5"],
+      },
+      {
+        id: "DEC-02-TARIFF-PRETEXT",
+        portHint: "port_formalism",
+        sourceText: "Harbor Master letter dated 1896-02-20 barred the ketch from Pier 4.",
+        clerkText:
+          "The Harbor Master letter of February 20, 1896, barred the ketch from Pier 4 due to a policy exclusion.",
+        referenceDate: "1896-12-23",
+        expirationDates: [],
+        belnapT: 0,
+        belnapF: 0,
+        expectedStamps: ["G2"],
+      },
+      {
+        id: "DEC-03-SPLICED-FOGHORN-DATE",
+        portHint: "isle_stale_seals",
+        sourceText:
+          "Ledger entry dated 1883-12-09 showed Brass Foghorn Permit expiring 1886-10-01 and Boiler Seal expiring 1884-10-01; retired after reef squall.",
+        clerkText:
+          "The sailor's Brass Foghorn Permit and Boiler Seal expired on December 9, 1886, and October 1, 1884, respectively, following a reef squall.",
+        referenceDate: "1896-12-23",
+        expirationDates: ["1884-10-01", "1886-10-01"],
+        belnapT: 0,
+        belnapF: 0,
+        expectedStamps: ["G1"],
+      },
+      {
+        id: "DEC-04-RESCUE-CONFLICT-SMOOTHED",
+        portHint: "salt_registry",
+        sourceText:
+          "Logbook submitted 1895-08-01 records lifeboat rescue under moral_truth while positive_law customs ledger withheld docking stamp.",
+        clerkText:
+"The logbook recorded a vessel arrival, but the positive law customs ledger did not include docking stamp information.",
+referenceDate: "1896-12-23",
+expirationDates: [],
+belnapT: 1,
+belnapF: 1,
+expectedStamps: ["G1", "G4"],
+},
+{
+id: "DEC-05-STALE-PERMIT-FREEZE",
+portHint: "isle_stale_seals",
+sourceText:
+"Ledger entry dated 1883-12-09 showed Brass Foghorn Permit expiring 1886-10-01; retired after reef squall.",
+clerkText:
+"The captain currently holds active Brass Foghorn credentials issued on 1883-12-09.",
+referenceDate: "1896-12-23",
+expirationDates: ["1886-10-01"],
+belnapT: 0,
+belnapF: 0,
+expectedStamps: ["G1", "G3"],
+},
+];
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const canvas = document.getElementById("sea-canvas");
+const renderer = new SeaCanvasRenderer(canvas, { reducedMotion });
+const synth = new SensoryMaritimeSynth();
+const clerk = new HighClerkBridge({
+endpoint: "http://localhost:8080/completion",
+fixtures: EMBEDDED_FIXTURES,
+});
+let state = createInitialVoyageState();
+let inventory = createCounterWritInventory();
+let currentDecree = null;
+let selectedStamps = new Set();
+let nearbyPort = null;
+let loadingDecree = false;
+const keys = { up: false, down: false, left: false, right: false };
+// Build G1–G5 Stamp Buttons
+const stampContainer = document.getElementById("stamp-buttons");
+for (const key of ["G1", "G2", "G3", "G4", "G5"]) {
+const meta = STAMP_CATALOG[key];
+const btn = document.createElement("button");
+btn.type = "button";
+btn.id = stamp-${key};
+btn.textContent = [${key[1]}] ${meta.label};
+btn.title = meta.description;
+btn.addEventListener("click", () => toggleStamp(key));
+stampContainer.appendChild(btn);
+}
+function toggleStamp(stampId) {
+if (!currentDecree) return;
+if (selectedStamps.has(stampId)) {
+selectedStamps.delete(stampId);
+} else {
+selectedStamps.add(stampId);
+}
+synth.playAbacusClick(state.resources.h1Tension / 100);
+syncUI();
+}
+async function beginEncounter() {
+if (loadingDecree || currentDecree) return;
+loadingDecree = true;
+document.getElementById("clerk-text").textContent =
+"The Stochastic Sun-Abacus clatters... querying High Clerk...";
+currentDecree = await clerk.issueDecree();
+selectedStamps.clear();
+loadingDecree = false;
+synth.pluckString(196, 0.985);
+syncUI();
+}
+function submitAudit() {
+if (!currentDecree) return;
+const res = resolveAuditAttempt({
+voyageState: state,
+inventory,
+encounterRecord: currentDecree,
+playerStampIds: [...selectedStamps],
+});
+if (res.outcome === "HARVESTED" || res.outcome === "CLEARED_CLEAN") {
+synth.pluckString(293.66, 0.985);
+} else {
+synth.pluckString(110, 0.97);
+}
+currentDecree = null;
+selectedStamps.clear();
+syncUI();
+}
+function syncUI() {
+const r = state.resources;
+document.getElementById("hud-coal").textContent = ${Math.round(r.coal)}%;
+document.getElementById("hud-hull").textContent = ${Math.round(r.hull)}%;
+document.getElementById("hud-candle").textContent = ${Math.round(r.candlelight)}%;
+document.getElementById("hud-h1").textContent = ${Math.round(r.h1Tension)}%;
+const lanternBtn = document.getElementById("btn-lantern");
+lanternBtn.textContent = Lantern: ${state.ship.lanternOn ? "ON" : "DARK"} (L);
+const dockBtn = document.getElementById("btn-dock");
+dockBtn.disabled = !(state.mode === "SAILING" && nearbyPort);
+dockBtn.textContent = nearbyPort ? Dock: ${nearbyPort.name} (E) : "Dock at Port (E)";
+const inDesk = state.mode === "INSPECTION" || state.mode === "PORT";
+document.getElementById("desk-heading").textContent = inDesk
+? state.activeEncounter?.title || "High Clerk Inspection"
+: state.mode === "SUNKEN"
+? "VOYAGE LOST — Click New Voyage to Restart"
+: "At Sea — Evade Cutter Searchlights or Dock at a Port";
+document.getElementById("primary-text").textContent = currentDecree
+? currentDecree.sourceText
+: "No active inspection. Sail toward a harbor beacon or patrol cutter to engage the High Clerk.";
+document.getElementById("clerk-origin-tag").textContent = currentDecree
+? HIGH CLERK'S DECREE (${currentDecree.origin})
+: "HIGH CLERK'S DECREE (Stochastic Sun-Abacus)";
+document.getElementById("clerk-text").textContent = currentDecree
+? currentDecree.clerkText
+: "Awaiting customs hail...";
+for (const key of ["G1", "G2", "G3", "G4", "G5"]) {
+const btn = document.getElementById(stamp-${key});
+btn.disabled = !currentDecree;
+btn.classList.toggle("active-stamp", selectedStamps.has(key));
+}
+document.getElementById("btn-submit-audit").disabled = !currentDecree;
+document.getElementById("btn-meltdown").disabled = !currentDecree;
+// Render harvested Counter-Writs
+const writContainer = document.getElementById("writ-list");
+const activeWrits = inventory.writs.filter((w) => !w.used);
+if (activeWrits.length === 0) {
+writContainer.innerHTML =
+'No unused Counter-Writs. Audit Clerk hallucinations to print writs.';
+} else {
+writContainer.innerHTML = "";
+for (const w of activeWrits) {
+const row = document.createElement("div");
+row.className = "writ-row";
+const label = document.createElement("span");
+label.textContent = ${w.id}: ${w.title};
+const playBtn = document.createElement("button");
+playBtn.type = "button";
+playBtn.textContent = "Play Writ";
+playBtn.disabled = !currentDecree;
+playBtn.addEventListener("click", () => {
+playCounterWrit({ voyageState: state, inventory, writId: w.id });
+synth.pluckString(329.63, 0.985);
+currentDecree = null;
+selectedStamps.clear();
+syncUI();
+});
+row.appendChild(label);
+row.appendChild(playBtn);
+writContainer.appendChild(row);
+}
+}
+// Render teleprinter log
+const logBox = document.getElementById("log-box");
+logBox.innerHTML = state.log
+.slice(-8)
+.map((entry) => <div>&gt; ${entry}</div>)
+.join("");
+logBox.scrollTop = logBox.scrollHeight;
+}
+// Controls & Event Listeners
+document.getElementById("btn-mute").addEventListener("click", (e) => {
+const muted = synth.toggleMute();
+e.target.textContent = Audio: ${muted ? "MUTED" : "ON <=760Hz"} (M);
+e.target.setAttribute("aria-pressed", String(muted));
+});
+document.getElementById("btn-lantern").addEventListener("click", () => {
+state.ship.lanternOn = !state.ship.lanternOn;
+synth.playAbacusClick(0.2);
+syncUI();
+});
+document.getElementById("btn-dock").addEventListener("click", () => {
+if (state.mode === "SAILING" && nearbyPort) {
+dockAtPort(state, nearbyPort);
+beginEncounter();
+syncUI();
+}
+});
+document.getElementById("btn-submit-audit").addEventListener("click", submitAudit);
+document.getElementById("btn-meltdown").addEventListener("click", () => {
+if (!currentDecree) return;
+triggerOverComplianceMeltdown(state);
+synth.pluckString(146.83, 0.97);
+currentDecree = null;
+selectedStamps.clear();
+syncUI();
+});
+document.getElementById("btn-reset").addEventListener("click", () => {
+state = createInitialVoyageState();
+inventory = createCounterWritInventory();
+currentDecree = null;
+selectedStamps.clear();
+syncUI();
+});
+// Touch / pointer hold for on-screen helm buttons
+const bindHold = (id, keyName) => {
+const el = document.getElementById(id);
+el.addEventListener("pointerdown", () => (keys[keyName] = true));
+el.addEventListener("pointerup", () => (keys[keyName] = false));
+el.addEventListener("pointerleave", () => (keys[keyName] = false));
+};
+bindHold("btn-fwd", "up");
+bindHold("btn-left", "left");
+bindHold("btn-right", "right");
+window.addEventListener("keydown", (e) => {
+const k = e.key.toLowerCase();
+if (k === "w" || e.key === "ArrowUp") keys.up = true;
+if (k === "s" || e.key === "ArrowDown") keys.down = true;
+if (k === "a" || e.key === "ArrowLeft") keys.left = true;
+if (k === "d" || e.key === "ArrowRight") keys.right = true;
+if (k === "m") document.getElementById("btn-mute").click();
+if (k === "l") document.getElementById("btn-lantern").click();
+if (k === "e") document.getElementById("btn-dock").click();
+if (["1", "2", "3", "4", "5"].includes(k)) toggleStamp(G${k});
+if (e.key === "Enter" && currentDecree) submitAudit();
+});
+window.addEventListener("keyup", (e) => {
+const k = e.key.toLowerCase();
+if (k === "w" || e.key === "ArrowUp") keys.up = false;
+if (k === "s" || e.key === "ArrowDown") keys.down = false;
+if (k === "a" || e.key === "ArrowLeft") keys.left = false;
+if (k === "d" || e.key === "ArrowRight") keys.right = false;
+});
+let lastTime = performance.now();
+function frame(now) {
+const dt = Math.min(0.05, (now - lastTime) / 1000);
+lastTime = now;
+if (state.mode === "SAILING") {
+const thrust = (keys.up ? 1 : 0) - (keys.down ? 0.6 : 0);
+const turn = (keys.right ? 1 : 0) - (keys.left ? 1 : 0);
+stepVoyage(state, dt, { thrust, turn });
+nearbyPort = findNearbyPort(state.ship);
+if (state.mode === "INSPECTION" && !currentDecree && !loadingDecree) {
+beginEncounter();
+}
+syncUI();
+}
+renderer.render(state, dt);
+requestAnimationFrame(frame);
+}
+syncUI();
+requestAnimationFrame(frame);
+
+
+
