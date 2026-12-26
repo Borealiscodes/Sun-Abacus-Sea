@@ -1,13 +1,15 @@
 # ☀🧮 Sun-Abacus Sea (`sun-abacus-sea`)
 
-**🏗 UNDER CONSTRUCTION (v0.2.1 — Core Engines Verified in CI Run #7 · `index.html` Freshly Wired & Untested After Marathon Sprint)**
+**🏗 UNDER CONSTRUCTION (v0.2.1 — Core Engines Verified in CI Run #7 · `index.html` Currently Broken / "Get-To-It-Later" Status)**
 
 > **A Candid Devnote on v0.1.0 & Sprint Status:**
 > In the first draft of this README, an AI assistant excitedly pitched a "thrilling" game where you sit still, read two paragraphs of legal text, and click deterministic regex stamps while watching a shader change color. As the human author immediately pointed out: *doesn't it need actual fun gameplay lol?*
-> 
+>
 > Yes. Yes, it does. Nobody wants to play *Microsoft Word Track Changes: The Victorian Maritime Experience*. So we threw out the dry compliance kiosk and built an actual *Sunless Sea* × *Papers, Please* survival game where you pilot a leaky steam-ketch, dodge searchlights, harvest a quantized `0.5B` LLM's worst hallucinations, and weaponize them against the very bureaucracy trying to sink you.
 >
-> **Sprint Honesty Notice:** After an intense multi-repo sprint, all backend game engines (`voyage_sim.js`, `audit_stamps.js`, `counter_writs.js`, `loopback_clerk.js`) and the dual-arm `Qwen2.5-0.5B-Instruct` playthrough experiment are verified green (`5/5` invariants + `Run #7`, commit `e90de36`, archived in `Results/Test1.md` and `Results/playthrough_comparison.json`). **`index.html` (the playable browser viewport and WebAudio wrapper) has just been landed and has NOT yet been manually playtested**—expect rough edges while the author takes a well-earned rest!
+> **Known Breakage & Priority Notice:** While all backend game engines (`voyage_sim.js`, `audit_stamps.js`, `counter_writs.js`, `loopback_clerk.js`) and the dual-arm `Qwen2.5-0.5B-Instruct` playthrough experiment are verified green (`5/5` invariants + `Run #7`, commit `e90de36`, archived in `Results/Test1.md` and `Results/playthrough_comparison.json`), **`index.html` is currently broken in the browser** (unquoted template literals causing a JS parse error, missing closing HTML/script tags, and an unscaled `320×240` canvas viewport).
+>
+> Dealing with real-world transnational repression and bureaucratic opacity makes this project less palatable to work on right now, putting UI polish strictly in the "get-to-it-later" pile—yet it did help me recenter, and the underlying premise and verified core mechanics stand.
 
 ---
 
