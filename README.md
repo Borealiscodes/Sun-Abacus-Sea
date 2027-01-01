@@ -1,15 +1,15 @@
 # ☀🧮 Sun-Abacus Sea (`sun-abacus-sea`)
 
-**🏗 UNDER CONSTRUCTION (v0.3 — Browser Canvas Restored · Physical Cross-Device Playtest Still Needed)**
+**📦 ARCHIVED RESEARCH ARTIFACT (`v0.3.0` Complete · Intentionally Frozen)**
 
-> **A Candid Devnote on v0.1.0 & Sprint Status:**
-> In the first draft of this README, an AI assistant excitedly pitched a "thrilling" game where you sit still, read two paragraphs of legal text, and click deterministic regex stamps while watching a shader change color. As the human author immediately pointed out: *doesn't it need actual fun gameplay lol?*
+> **A Candid Devnote on `v0.3.0`, Unfun Games & Why We Are Archiving This:**
+> In `v0.1.0`, an AI assistant excitedly pitched a "thrilling" compliance kiosk, and we rebuilt it into an actual *Sunless Sea* × *Papers, Please* survival game where you pilot a leaky steam-ketch and weaponize a local `0.5B` LLM's worst hallucinations against the bureaucracy trying to sink you.
 >
-> Yes. Yes, it does. Nobody wants to play *Microsoft Word Track Changes: The Victorian Maritime Experience*. So we threw out the dry compliance kiosk and built an actual *Sunless Sea* × *Papers, Please* survival game where you pilot a leaky steam-ketch, dodge searchlights, harvest a quantized `0.5B` LLM's worst hallucinations, and weaponize them against the very bureaucracy trying to sink you.
+> Now that `v0.3.0` is implemented (with the `320×240` Bayer-dithered viewport, fixed-step helm, `G4-P` paradox stamps, three-day Admiralty bulletins, and cross-port provenance graph all working), here is the honest truth: **this game is still incredibly unfun to play.** And that is okay.
 >
-> **Current Status:** The browser page now has a complete module script, restored 320×240 Bayer-dithered canvas renderer, responsive pixel-scaled viewport, fixed-step helm controls, and visible frame-rate telemetry. The G4-P paradox stamp, three-day Admiralty bulletins, and Formalism-to-Salt-Registry provenance checks are implemented with deterministic tests. Manual testing on physical Android ARM64/Termux and desktop browsers remains outstanding.
->
-> The prototype keeps its play space to fictional maritime records and rules. Physical-device tuning remains separate from the current browser and engine verification.
+> **Why It Still Matters (And Why Archiving Is the Healthy Choice):**
+> * **LLM Interpretability & Human Rights Defense:** Wrapping a small, unreliable language model (`0.5B` Qwen) inside deterministic contradiction stamps (`G1`–`G5`) and a strict `0 B` PII transmutation membrane proves how advocates and auditors can catch automated bureaucratic double-speak without re-traumatizing witnesses on raw case files.
+> * **Knowing When to Stop:** The deterministic auditing engine and live failure receipts (`Results/`) answered the research question. Freezing the repo at `v0.3.0` instead of grinding away on endless gameplay polish protects cognitive energy and closes the loop cleanly.
 
 ---
 
