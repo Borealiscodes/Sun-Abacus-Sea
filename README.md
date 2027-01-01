@@ -2,6 +2,8 @@
 
 **📦 ARCHIVED RESEARCH ARTIFACT (`v0.3.0` Complete · Intentionally Frozen)**
 
+ Live play (terrible game) https://borealiscodes.github.io/Sun-Abacus-Sea/
+ 
 > **A Candid Devnote on `v0.3.0`, Unfun Games & Why We Are Archiving This:**
 > In `v0.1.0`, an AI assistant excitedly pitched a "thrilling" compliance kiosk, and we rebuilt it into an actual *Sunless Sea* × *Papers, Please* survival game where you pilot a leaky steam-ketch and weaponize a local `0.5B` LLM's worst hallucinations against the bureaucracy trying to sink you.
 >
