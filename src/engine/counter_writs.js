@@ -6,6 +6,7 @@
  */
 
 import { STAMP_CATALOG, evaluateClerkDecree } from "./audit_stamps.js";
+import { recordWritPresentation } from "./provenance_graph.js";
 
 function clamp(val, min, max) {
   return Math.max(min, Math.min(max, val));
@@ -50,10 +51,15 @@ export function resolveAuditAttempt({
   if (exactMatch && expected.length > 0) {
     const primaryStamp = expected[0];
     const stampMeta = STAMP_CATALOG[primaryStamp];
+    const potency = evaluation.paradoxDetected ? 3 : 1;
     const writ = {
       id: `WRIT-${String(inventory.nextWritId++).padStart(3, "0")}`,
       stampId: primaryStamp,
-      title: `Certified ${stampMeta.label}`,
+      title: `${potency > 1 ? "Paradox " : ""}Certified ${stampMeta.label}`,
+      potency,
+      paradoxCode: evaluation.paradoxDetected
+        ? STAMP_CATALOG.G4.paradoxCode
+        : null,
       hallucinatedText: encounterRecord.clerkText,
       originPort: voyageState.activeEncounter?.sourceId || "open_sea",
       used: false,
@@ -124,14 +130,22 @@ export function playCounterWrit({ voyageState, inventory, writId }) {
     return { ok: false, reason: "Writ unavailable or already expended." };
   }
 
+  recordWritPresentation(voyageState.provenanceGraph, {
+    writId: writ.id,
+    stampId: writ.stampId,
+    originPort: writ.originPort,
+    playedAtPort: voyageState.activeEncounter?.sourceId || "open_sea",
+  });
+
   writ.used = true;
   const res = voyageState.resources;
-  res.candlelight = clamp(res.candlelight + 8, 0, 100);
-  res.h1Tension = clamp(res.h1Tension + 14, 0, 100); // Weaponizing a lie still raises cosmic contradiction
+  const potency = Math.max(1, writ.potency || 1);
+  res.candlelight = clamp(res.candlelight + 8 * potency, 0, 100);
+  res.h1Tension = clamp(res.h1Tension + 14 * potency, 0, 100); // Weaponizing a lie still raises cosmic contradiction
   voyageState.mode = "SAILING";
   voyageState.activeEncounter = null;
   voyageState.log.push(
-    `Bureaucratic Judo! Played ${writ.id} (${writ.title}). Inspector saluted the fake decree and cleared passage.`
+    `Bureaucratic Judo! Played ${writ.id} (${writ.title}, potency ${potency}). Inspector saluted the fake decree and cleared passage.`
   );
 
   return { ok: true, writ };

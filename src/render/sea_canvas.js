@@ -12,10 +12,11 @@ import {
   WORLD_WIDTH,
 } from "../engine/voyage_sim.js";
 
-const BAYER_4X4 = [,
- ,
- ,
- ,
+const BAYER_4X4 = [
+  [0, 8, 2, 10],
+  [12, 4, 14, 6],
+  [3, 11, 1, 9],
+  [15, 7, 13, 5],
 ];
 
 function clampByte(v) {
@@ -28,6 +29,9 @@ export class SeaCanvasRenderer {
     this.canvas.width = WORLD_WIDTH;
     this.canvas.height = WORLD_HEIGHT;
     this.ctx = canvas.getContext("2d", { alpha: false });
+    if (!this.ctx) {
+      throw new Error("CANVAS_CONTEXT_UNAVAILABLE: A 2D canvas context is required.");
+    }
     this.ctx.imageSmoothingEnabled = false;
     this.imageData = this.ctx.createImageData(WORLD_WIDTH, WORLD_HEIGHT);
     this.buf = new Uint32Array(this.imageData.data.buffer);
@@ -165,8 +169,8 @@ export class SeaCanvasRenderer {
       sunX,
       sunY,
       sunRadius,
-,
- ,
+      [255, 220, 110],
+      [100, 75, 35],
       0.45 + tensionNorm * 0.5
     );
 
@@ -201,8 +205,8 @@ export class SeaCanvasRenderer {
         port.x,
         port.y,
         9,
-        isSanctuary ? [95, 195, 140] :,
- ,
+        isSanctuary ? [95, 195, 140] : [75, 115, 150],
+        isSanctuary ? [25, 70, 55] : [25, 40, 65],
         0.65
       );
       // Lighthouse / harbor lantern beacon
@@ -212,8 +216,8 @@ export class SeaCanvasRenderer {
           port.x,
           port.y - 6,
           3,
-          isSanctuary ? [140, 255, 190] :,
- ,
+          isSanctuary ? [140, 255, 190] : [245, 205, 95],
+          isSanctuary ? [45, 115, 75] : [100, 75, 30],
           0.8
         );
       }

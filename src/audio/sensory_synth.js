@@ -13,6 +13,7 @@ export class SensoryMaritimeSynth {
     this.masterGain = null;
     this.lowPass = null;
     this.limiter = null;
+    this.hardLimiter = null;
     this.muted = true; // Strictly mute-by-default
   }
 
@@ -31,6 +32,16 @@ export class SensoryMaritimeSynth {
     this.limiter.attack.setValueAtTime(0.002, this.ctx.currentTime);
     this.limiter.release.setValueAtTime(0.15, this.ctx.currentTime);
 
+    this.hardLimiter = this.ctx.createWaveShaper();
+    const ceiling = 0.9;
+    const curve = new Float32Array(4096);
+    for (let i = 0; i < curve.length; i++) {
+      const input = (i / (curve.length - 1)) * 2 - 1;
+      curve[i] = Math.max(-ceiling, Math.min(ceiling, input));
+    }
+    this.hardLimiter.curve = curve;
+    this.hardLimiter.oversample = "4x";
+
     // Sensory <= 760 Hz low-pass envelope
     this.lowPass = this.ctx.createBiquadFilter();
     this.lowPass.type = "lowpass";
@@ -41,7 +52,8 @@ export class SensoryMaritimeSynth {
     this.masterGain.gain.setValueAtTime(this.muted ? 0 : 0.22, this.ctx.currentTime);
 
     this.lowPass.connect(this.limiter);
-    this.limiter.connect(this.masterGain);
+    this.limiter.connect(this.hardLimiter);
+    this.hardLimiter.connect(this.masterGain);
     this.masterGain.connect(this.ctx.destination);
   }
 

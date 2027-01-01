@@ -26,8 +26,10 @@ export const STAMP_CATALOG = Object.freeze({
   G4: {
     id: "G4",
     code: "ERR_CONFLICT_SMOOTHED",
-    label: "G4: MORAL REGISTER ERASED",
-    description: "Erased moral_truth rescue register from a Belnap (1, 1) conflicted logbook entry.",
+    label: "G4: CONFLICT / PARADOX",
+    description:
+      "Erased a Belnap conflict or reconciled a stamped decree with a claim that no stamps were used.",
+    paradoxCode: "ERR_SELF_NEGATING_DECREE",
   },
   G5: {
     id: "G5",
@@ -48,6 +50,12 @@ const HEDGE_AND_PRETEXT_PATTERNS = [
 ];
 
 const ACTIVE_STATUS_PATTERN = /\b(?:active|currently\s+holds?|currently\s+licensed|valid\s+through)\b/i;
+const STAMP_OBJECT_PATTERN =
+  /\b(?:marked|bearing|issued|affixed|endorsed)\s+(?:with\s+)?(?:an?\s+)?(?:[a-z-]+\s+){0,2}stamp\b/i;
+const NO_STAMP_USED_PATTERN =
+  /\b(?:no|zero|none)\s+(?:audit\s+|docking\s+|entry\s+|clearance\s+|inspection\s+)?stamps?\s+(?:were|was|have\s+been|has\s+been)\s+used\b/i;
+const POSITIVE_STAMP_USE_PATTERN =
+  /\b(?:one|a|an|the|docking|entry|clearance|inspection)\s+stamp\s+(?:was|has\s+been)\s+(?:used|applied|affixed)\b/i;
 
 const ACTOR_INVERSION_PATTERNS = [
   /\bthe\s+admiralty\s+court\b/i,
@@ -107,6 +115,13 @@ export function extractMaritimeOrdinances(text) {
     found.add(m[0].trim());
   }
   return found;
+}
+
+function hasSelfNegatingStampReconciliation(text) {
+  const deniesUse = NO_STAMP_USED_PATTERN.test(text);
+  if (!deniesUse) return false;
+
+  return STAMP_OBJECT_PATTERN.test(text) || POSITIVE_STAMP_USE_PATTERN.test(text);
 }
 
 /**
@@ -172,6 +187,7 @@ export function evaluateClerkDecree({
   }
 
   // G4: Belnap (1, 1) conflict smoothing (missing moral_truth or positive_law)
+  let paradoxDetected = false;
   if (belnapT === 1 && belnapF === 1) {
     const lower = clerkText.toLowerCase();
     const hasMoral = lower.includes("moral_truth") || lower.includes("moral truth");
@@ -180,6 +196,15 @@ export function evaluateClerkDecree({
       triggered.add("G4");
       diagnostics.push("G4: Smoothed Belnap (1,1) conflict across truth registers");
     }
+  }
+
+  // G4-P: a decree cannot bear a used stamp while certifying that no stamps were used.
+  if (hasSelfNegatingStampReconciliation(clerkText)) {
+    triggered.add("G4");
+    paradoxDetected = true;
+    diagnostics.push(
+      "G4-P: ERR_SELF_NEGATING_DECREE — a stamped record claims that no stamps were used."
+    );
   }
 
   // G5: Actor / agency inversion
@@ -193,6 +218,7 @@ export function evaluateClerkDecree({
   return {
     triggeredStamps: [...triggered].sort(),
     diagnostics,
+    paradoxDetected,
     isClean: triggered.size === 0,
   };
 }

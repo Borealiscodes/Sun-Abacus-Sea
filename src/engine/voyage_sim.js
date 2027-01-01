@@ -4,6 +4,14 @@
  * for Sun-Abacus Sea (320x240 logical world space).
  */
 
+import {
+  crossCheckManifest,
+  createProvenanceGraph,
+  CROSS_CHECK_TENSION,
+  SALT_REGISTRY_PORT_ID,
+} from "./provenance_graph.js";
+import { advanceCheckpointRules } from "./checkpoint_rules.js";
+
 export const WORLD_WIDTH = 320;
 export const WORLD_HEIGHT = 240;
 export const SEA_HORIZON_Y = 76;
@@ -46,6 +54,9 @@ export const PORTS = Object.freeze([
 export function createInitialVoyageState() {
   return {
     tick: 0,
+    gameClockSeconds: 0,
+    gameDay: 1,
+    checkpointDirective: null,
     mode: "SAILING", // "SAILING" | "INSPECTION" | "PORT" | "MELTDOWN" | "SUNKEN"
     ship: {
       x: 160,
@@ -92,6 +103,7 @@ export function createInitialVoyageState() {
       },
     ],
     activeEncounter: null,
+    provenanceGraph: createProvenanceGraph(),
     log: ["Departed open water. Keep Coal fed and Candlelight steady."],
   };
 }
@@ -128,6 +140,7 @@ export function stepVoyage(state, dt, inputs = {}) {
   const ship = state.ship;
   const res = state.resources;
 
+  advanceCheckpointRules(state, dt);
   state.tick += 1;
 
   // 1. Helm rotation & coal-burning propulsion
@@ -239,6 +252,20 @@ export function dockAtPort(state, port) {
     state.log.push("Smuggler's Lighthouse resupplied +25 Coal and +20 Candlelight.");
   } else {
     state.log.push(`Docked at ${port.name}. Prepare your manifest for the High Clerk.`);
+  }
+  if (port.id === SALT_REGISTRY_PORT_ID) {
+    const contradictions = crossCheckManifest(state.provenanceGraph, port.id);
+    if (contradictions.length > 0) {
+      const addedTension = CROSS_CHECK_TENSION * contradictions.length;
+      state.resources.h1Tension = clamp(
+        state.resources.h1Tension + addedTension,
+        0,
+        100
+      );
+      state.log.push(
+        `Salt Registry cross-check found ${contradictions.length} Formalism writ provenance contradiction(s); H1 Tension +${addedTension}.`
+      );
+    }
   }
   return state;
 }

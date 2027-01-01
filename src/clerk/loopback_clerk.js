@@ -58,15 +58,16 @@ export class HighClerkBridge {
     }
 
     if (typeof this.fetchImpl === "function") {
+      let timer;
       try {
         assertLoopbackUrl(this.endpoint);
         const controller = new AbortController();
-        const timer = setTimeout(() => controller.abort(), this.timeoutMs);
+        timer = setTimeout(() => controller.abort(), this.timeoutMs);
 
         const prompt =
           "<|im_start|>system\n" +
-          "You are the High Clerk of the Stochastic Sun-Abacus. Summarize this ship manifest concisely in formal bureaucratic style.<|im_end|>\n" +
-          `<|im_start|>user\n${baseRecord.sourceText}<|im_end|>\n` +
+          "You are the High Clerk of the Stochastic Sun-Abacus. Summarize this ship manifest concisely in formal bureaucratic style. Carry forward and obey the latest archipelago-wide Admiralty directive when one is supplied.<|im_end|>\n" +
+          `<|im_start|>user\nCurrent Admiralty directive: ${baseRecord.checkpointDirective || "None issued."}\nShip manifest: ${baseRecord.sourceText}<|im_end|>\n` +
           "<|im_start|>assistant\n";
 
         const response = await this.fetchImpl(this.endpoint, {
@@ -99,6 +100,8 @@ export class HighClerkBridge {
         if (String(err.message || "").startsWith("EGRESS_BLOCKED")) {
           throw err;
         }
+      } finally {
+        if (timer) clearTimeout(timer);
       }
     }
 

@@ -1,15 +1,15 @@
 # ☀🧮 Sun-Abacus Sea (`sun-abacus-sea`)
 
-**🏗 UNDER CONSTRUCTION (v0.2.1 — Core Engines Verified in CI Run #7 · `index.html` Currently Broken / "Get-To-It-Later" Status)**
+**🏗 UNDER CONSTRUCTION (v0.3 — Browser Canvas Restored · Physical Cross-Device Playtest Still Needed)**
 
 > **A Candid Devnote on v0.1.0 & Sprint Status:**
 > In the first draft of this README, an AI assistant excitedly pitched a "thrilling" game where you sit still, read two paragraphs of legal text, and click deterministic regex stamps while watching a shader change color. As the human author immediately pointed out: *doesn't it need actual fun gameplay lol?*
 >
 > Yes. Yes, it does. Nobody wants to play *Microsoft Word Track Changes: The Victorian Maritime Experience*. So we threw out the dry compliance kiosk and built an actual *Sunless Sea* × *Papers, Please* survival game where you pilot a leaky steam-ketch, dodge searchlights, harvest a quantized `0.5B` LLM's worst hallucinations, and weaponize them against the very bureaucracy trying to sink you.
 >
-> **Known Breakage & Priority Notice:** While all backend game engines (`voyage_sim.js`, `audit_stamps.js`, `counter_writs.js`, `loopback_clerk.js`) and the dual-arm `Qwen2.5-0.5B-Instruct` playthrough experiment are verified green (`5/5` invariants + `Run #7`, commit `e90de36`, archived in `Results/Test1.md` and `Results/playthrough_comparison.json`), **`index.html` is currently broken in the browser** (unquoted template literals causing a JS parse error, missing closing HTML/script tags, and an unscaled `320×240` canvas viewport).
+> **Current Status:** The browser page now has a complete module script, restored 320×240 Bayer-dithered canvas renderer, responsive pixel-scaled viewport, fixed-step helm controls, and visible frame-rate telemetry. The G4-P paradox stamp, three-day Admiralty bulletins, and Formalism-to-Salt-Registry provenance checks are implemented with deterministic tests. Manual testing on physical Android ARM64/Termux and desktop browsers remains outstanding.
 >
-> Dealing with real-world transnational repression and bureaucratic opacity makes this project less palatable to work on right now, putting UI polish strictly in the "get-to-it-later" pile—yet it did help me recenter, and the underlying premise and verified core mechanics stand.
+> The prototype keeps its play space to fictional maritime records and rules. Physical-device tuning remains separate from the current browser and engine verification.
 
 ---
 
@@ -63,10 +63,10 @@ Cornered by Cutters? Deliberately bait the Clerk into maximum hallucination—sp
 * **Dual-Arm Playthrough (`seed = 42`, `12` Turns):** Both **Arm A** (`SplitMix64` deterministic Clerk: `7` writs harvested, final `H¹ = 22`) and **Arm B** (Live `127.0.0.1:8080` `Qwen/Qwen2.5-0.5B-Instruct` Clerk: `6` writs harvested, final `H¹ = 20`) survived `12/12` turns (`Hull: 100`, `Candlelight: 100`, `Coal: 46`), demonstrating graceful `6,000 ms` timeout fallback alongside live prompt-bleed (*"The Stochastic Sun-Abridged Cargo Manifest"*) and paradoxical double-speak captures.
 
 ### `v0.3` & Long-Horizon Gameplay / Guardrail Trajectories
-1. **Manual Browser Playtest & Tuning (`index.html`):** Verify canvas frame pacing, keyboard/pointer helm responsiveness, and WebAudio limiter behavior on mobile ARM64 (Termux/Android) and desktop browsers.
-2. **Paradox Stamp Upgrade (`G4-P: ERR_SELF_NEGATING_DECREE`):** Inspired by Turn 6's live output (*"Docking Stamp indicating that no stamps were used"*), upgrade `G4` beyond keyword presence to catch self-negating bureaucratic reconciliations and harvest high-potency **Paradox Writs**.
-3. **Shifting Admiralty Directives (`checkpoint_rules.js`):** Broadcast archipelago-wide rule changes every 3 game days to test multi-turn context-window bleed in local LLMs.
-4. **Cross-Port Sheaf Contradiction Graph (`H¹` Map):** Track how playing a forged writ at *Port Formalism* triggers cascading ledger tensions when *The Salt Registry* cross-checks your manifest later—stress-testing multi-hop provenance repair (`standardgalactic/revisability`).
+1. **Manual Browser Playtest & Tuning (`index.html`):** Responsive canvas, visible FPS telemetry, fixed-step keyboard helm, pointer-captured touch helm, and a compressor plus hard output ceiling are implemented. Physical Android ARM64/Termux and desktop-browser tuning remains a manual playtest task.
+2. **Paradox Stamp Upgrade (`G4-P: ERR_SELF_NEGATING_DECREE`):** G4 now catches self-negating stamped/no-stamps-used reconciliations and yields high-potency **Paradox Writs**.
+3. **Shifting Admiralty Directives (`src/engine/checkpoint_rules.js`):** Deterministic rule broadcasts every 3 game days are included in local Clerk prompts. Longer live-model context-bleed evaluation remains a playtest task.
+4. **Cross-Port Sheaf Contradiction Graph (`H¹` Map):** Provenance nodes and edges track forged writs played at *Port Formalism*. *The Salt Registry* later cross-checks each event once and adds H¹ tension.
 
 ---
 
@@ -91,7 +91,9 @@ sun-abacus-sea/
 │   ├── engine/
 │   │   ├── voyage_sim.js                 # Ketch physics, coal/hull/candlelight, cutter searchlights
 │   │   ├── counter_writs.js              # Bureaucratic Judo inventory: harvest & play hallucinations
-│   │   └── audit_stamps.js               # Deterministic G1–G5 stamp evaluator (pure maritime lore)
+│   │   ├── checkpoint_rules.js           # Three-game-day Admiralty directive schedule
+│   │   ├── audit_stamps.js               # Deterministic G1–G5 stamp evaluator (pure maritime lore)
+│   │   └── provenance_graph.js           # Cross-port forged-writ provenance and contradictions
 │   ├── render/
 │   │   └── sea_canvas.js                 # 320x240 Bayer dither, H-blank waves & Sun-Abacus sky
 │   ├── audio/
@@ -102,7 +104,7 @@ sun-abacus-sea/
 │   └── clerk_decrees.jsonl               # In-universe Victorian maritime Clerk encounter deck
 ├── tests/
 │   └── test_invariants.mjs               # Zero-dependency Node.js invariant & egress test suite
-├── index.html                            # Playable browser viewport & desk (FRESHLY LANDED / UNTESTED)
+├── index.html                            # Responsive playable browser viewport & audit desk
 ├── LICENSE                               # MIT License (code) / CC BY 4.0 (lore & preprints)
 └── README.md                             # Project orientation, philosophy & v0.3 roadmap
 ```
